@@ -15,6 +15,7 @@ from PIL import Image
 from research.world_evaluation.local_reference_metrics import project, rgb
 
 FACES = [('front',0,0),('right',90,0),('back',180,0),('left',-90,0),('up',0,90),('down',0,-90)]
+METRICS = {'lpips':'lpips', 'ssim':'ssimc', 'dists':'dists'}
 
 
 def atomic_json(path,content):
@@ -23,7 +24,7 @@ def atomic_json(path,content):
     temporary.replace(path)
 
 
-def read_paired_cache(cache, ids, arm):
+def read_paired_cache(cache, ids, arm, metric_names=tuple(METRICS)):
     records={}
     if not cache.exists():return records
     raw=cache.read_bytes();offset=0
@@ -43,7 +44,7 @@ def read_paired_cache(cache, ids, arm):
         if row['region']=='cubemap':
             if set(row['faces'])!={name for name,_,_ in FACES}:raise ValueError('Incomplete saved cubemap faces')
             values+=list(row['faces'].values())
-        if not all(math.isfinite(value[k]) for value in values for k in ('lpips','ssim','dists')):
+        if not all(math.isfinite(value[k]) for value in values for k in metric_names):
             raise ValueError('Nonfinite paired cache score')
         records[(row['id'],row['region'])]=row
         offset+=len(line)
@@ -55,7 +56,8 @@ def read_paired_cache(cache, ids, arm):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--benchmark',type=Path,required=True)
-    p.add_argument('--arm',choices=('native','finetuned','gt_state','mvd','gimbal360','panodiffusion','panodiffusion_fullerp'),required=True)
+    p.add_argument('--arm',choices=('native','finetuned','gt_state','predicted_state','mvd','gimbal360','panodiffusion','panodiffusion_fullerp','panodiff','diffusion360','hunyuanworld'),required=True)
+    p.add_argument('--metrics',nargs='+',choices=METRICS,default=tuple(METRICS))
     p.add_argument('--generated-size',type=int,nargs=2,default=[2048,1024],metavar=('WIDTH','HEIGHT'))
     p.add_argument('--device',default='cuda:0')
     p.add_argument('--preflight',action='store_true')
@@ -70,12 +72,14 @@ def main():
         raise ValueError('Completed sample IDs differ from plan')
     out=root/'paired_metrics_512_cube'/args.arm
     out.mkdir(parents=True,exist_ok=True)
-    protocol=dict(size=512,metrics=['lpips(alex,v0.1)','ssimc(RGB,no-downsample)','dists'],
+    metric_names=tuple(k for k in METRICS if k in args.metrics)
+    labels=dict(lpips='lpips(alex,v0.1)', ssim='ssimc(RGB,no-downsample)', dists='dists')
+    protocol=dict(size=512,metrics=[labels[k] for k in metric_names],
                   input='RGB float32 [0,1]; FP32; no autocast',
                   projection='audited previous py360convert e2p; FOV90; bilinear; fixed faces; no alignment search',
                   aggregation='six faces arithmetic mean, plus per-face and five nonfront mean; not hidden-only',
                   local='fixed front versus actual Local RGB resized PIL bicubic; diagnostic only',
-                  no_world_state=args.arm!='gt_state',generated_size=args.generated_size,
+                  no_world_state=args.arm not in ('gt_state','predicted_state'),generated_size=args.generated_size,
                   reference_size=[2048,1024])
     if args.arm=='panodiffusion_fullerp':
         protocol.update(full_gt_erp_encoded=True,local_only_conditioning=False,
@@ -101,15 +105,13 @@ def main():
         if json.loads(frozen.read_text())!=inventory:raise ValueError('Paired metric input files changed')
     else:atomic_json(frozen,inventory)
     cache=out/'per_sample.jsonl'
-    records=read_paired_cache(cache,set(plan['ids']),args.arm)
-    metric_names=('lpips','ssim','dists')
+    records=read_paired_cache(cache,set(plan['ids']),args.arm,metric_names)
     pending=any((sid,region) not in records for sid in plan['ids'] for region in ('local_diagnostic','cubemap'))
     if pending:
         import torch
         import pyiqa
         torch.set_num_threads(4)
-        metrics={k:pyiqa.create_metric(name,device=args.device).eval()
-                 for k,name in [('lpips','lpips'),('ssim','ssimc'),('dists','dists')]}
+        metrics={k:pyiqa.create_metric(METRICS[k],device=args.device).eval() for k in metric_names}
     def score(a,b):
         def tensor(x):
             return torch.from_numpy(np.ascontiguousarray(x.transpose(2,0,1))).unsqueeze(0).to(args.device)
@@ -145,7 +147,7 @@ def main():
         means[name]={k:float(np.mean([r['faces'][name][k] for r in cube])) for k in metric_names}
     means['nonfront_mean']={k:float(np.mean([r['faces'][name][k] for r in cube for name,_,_ in FACES if name!='front'])) for k in metric_names}
     with (out/'summary.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=['region','n','lpips','ssim','dists']);writer.writeheader()
+        writer=csv.DictWriter(f,fieldnames=['region','n',*metric_names]);writer.writeheader()
         for region,values in means.items():writer.writerow(dict(region=region,n=len(plan['ids']),**values))
     (out/'summary.json').write_text(json.dumps(dict(complete=True,arm=args.arm,samples=len(plan['ids']),
                                                   protocol=protocol,means=means),indent=2)+'\n')

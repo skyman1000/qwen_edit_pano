@@ -8,16 +8,18 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
 # Keep the restored baseline as default. Candidate-contract changes are explicit.
 wc_interface=${CAUPANO_PROPOSAL_INTERFACE:-original}
-if [[ $wc_interface == closed_optional_v2 ]]; then
+if [[ $wc_interface == closed_optional_v3 ]]; then
+  exec bash qwen_edit_pano/scripts/v13_candidate_refinement.sh "$@"
+elif [[ $wc_interface == closed_optional_v2 ]]; then
   exec bash qwen_edit_pano/scripts/v13_contract_fix.sh "$@"
 elif [[ $wc_interface == closed_optional_v1 ]]; then
   exec bash qwen_edit_pano/scripts/v13_category_contract.sh "$@"
 elif [[ $wc_interface != original ]]; then
-  echo 'CAUPANO_PROPOSAL_INTERFACE must be original, closed_optional_v1, or closed_optional_v2.' >&2
+  echo 'CAUPANO_PROPOSAL_INTERFACE must be original, closed_optional_v1, closed_optional_v2, or closed_optional_v3.' >&2
   exit 2
 fi
 if [[ ( ${1:-} == resume || ${1:-} == report ) && $# == 2 && -f $2/v13_category_contract.json ]]; then
-  echo 'This run uses the opt-in category contract. Set CAUPANO_PROPOSAL_INTERFACE=closed_optional_v1.' >&2
+  echo 'This run uses an opt-in category contract. Set the matching closed_optional_v1/v2/v3 interface used to create it.' >&2
   exit 2
 fi
 

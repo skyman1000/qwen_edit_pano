@@ -52,4 +52,6 @@ H 为混合用途或某功能强调，不推断住户具体生活史。给定 H 
 
 11 月 6 日实际五图恢复核查见 [结果与根因](reports/original_v13_review_20261106_001/README.md)：库存与旧纯本地 v13 一致，候选范围偏窄、辅助关系拒绝、类别映射及厨房观测漏检需要分开处理。已增加显式可选 `CAUPANO_PROPOSAL_INTERFACE=closed_optional_v1`，见 [执行说明](V13_CATEGORY_OPTIONAL_RELATIONS_20261106.md)；仅调整类别/关系候选接口，原因果机制和几何保持不变。默认仍是原 v13。新接口通过 8 项 CPU 测试，真实 GPU 质量尚未验证；历史两条未知类别观测原样保留，新增类别必须合法。
 
+随后 v1 五图实际新增为 7/2/2/6/4，类别全部合法，但全部缺失安装并被转成 free；三次提案失败均始于合法 lighting 被旧解析器拒绝，不能判定整体质量改善。只读对比见 [v1 核查](reports/v13_category_optional_review_20261106_001/README.md)。新增显式 `closed_optional_v2` 修这两个接口错误及提示的角色组合语义，固定库存后必要时预测安装字段，原 H/A/V 与求解器不改，v1 及旧输出保留。[新执行说明](V13_CONTRACT_FIX_20261106.md)。真实新结果由用户运行后核查；不要因 CPU 通过而声称世界合理或因果收益成立。
+
 双后端历史入口 `scripts/organized_multiscene.sh` 仍在，API 为硅基流动 `deepseek-ai/DeepSeek-V4.1-Flash`，需环境变量 `SILICONFLOW_API_KEY`，不要打印 Key。纯本地入口不需要 Key。后续先固定方法核查候选与实际世界，不再同时更换因果结构、提案和布局。

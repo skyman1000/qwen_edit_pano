@@ -1,0 +1,821 @@
+{
+  "source_run": "qwen_edit_pano/outputs/anchored_scm_v5_case001",
+  "scene": "2azQ1b91cZZ_499d247ee57b40c793ed54b50c8fb408",
+  "F": {
+    "scene_use": "guest room",
+    "visual_basis": [
+      {
+        "observed_ids": [
+          "obs_000",
+          "obs_001",
+          "obs_002",
+          "obs_003",
+          "obs_004",
+          "obs_005",
+          "obs_006",
+          "obs_007"
+        ],
+        "cue": "A bed with a lamp and side table on one side, a desk with a chair and telephone on the other, framed pictures on the walls, and a doorway leading to a closet."
+      }
+    ],
+    "unseen_organization": "The room is a compact guest room with a sleeping area, a work area, and a closet. The bed is positioned against one wall, the desk against another, and the closet is accessed via a doorway. The room is designed for short-term stays, with functional furniture and minimal decorative elements.",
+    "activity_groups": [
+      {
+        "activity": "resting",
+        "organization": "bed and side table with lamp",
+        "observed_anchor_ids": [
+          "obs_000",
+          "obs_001",
+          "obs_002"
+        ]
+      },
+      {
+        "activity": "working or writing",
+        "organization": "desk and chair with telephone",
+        "observed_anchor_ids": [
+          "obs_003",
+          "obs_004",
+          "obs_005"
+        ]
+      },
+      {
+        "activity": "storage",
+        "organization": "closet accessed via doorway",
+        "observed_anchor_ids": [
+          "obs_006",
+          "obs_007"
+        ]
+      }
+    ],
+    "assumptions": [
+      "The room is designed for short-term stays, such as hotel or guesthouse accommodation.",
+      "The closet contains clothing and personal items, though not visible.",
+      "The telephone is for room service or hotel communication, not personal use.",
+      "The pictures are decorative and not functional."
+    ],
+    "visible_omissions": "No visible personal belongings, such as books, toiletries, or electronics beyond the telephone, suggesting a minimalist or hotel-style setup."
+  },
+  "observed": {
+    "schema_version": "caupano.local_world.v0.1-pilot1",
+    "frame": "local_view_x_right_y_image_up_z_forward_metres",
+    "id": "2azQ1b91cZZ_499d247ee57b40c793ed54b50c8fb408",
+    "split": "validation",
+    "stage": "prediction",
+    "scope": "observed",
+    "vocabulary_sha256": "2425968dff3307478803bc0387ae39c4e7e57a46f02fd2f848340f1d2fc45d38",
+    "objects": [
+      {
+        "track_id": "obs_000",
+        "category_id": {
+          "value": 11,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "bed",
+        "description": "bed",
+        "center_local_m": {
+          "value": [
+            -1.9892523288726807,
+            -1.0894068479537964,
+            2.1879167556762695
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            1.7727370262145996,
+            1.404710054397583,
+            2.499786853790283
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.0,
+            0.542,
+            0.253,
+            1.0
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_001",
+        "category_id": {
+          "value": 28,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "lamp",
+        "description": "lamp",
+        "center_local_m": {
+          "value": [
+            -1.0556316375732422,
+            -0.6043865382671356,
+            2.5783541202545166
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.3792099952697754,
+            0.9225021004676819,
+            0.44228649139404297
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.255,
+            0.515,
+            0.333,
+            0.742
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_002",
+        "category_id": {
+          "value": 5,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "side table",
+        "description": "side table",
+        "center_local_m": {
+          "value": [
+            -0.9824619889259338,
+            -1.5050245523452759,
+            2.5373263359069824
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.6639503240585327,
+            0.8185243606567383,
+            0.7304916381835938
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.236,
+            0.694,
+            0.375,
+            0.926
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_003",
+        "category_id": {
+          "value": 5,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "desk",
+        "description": "desk",
+        "center_local_m": {
+          "value": [
+            0.857458621263504,
+            -1.3753327131271362,
+            2.406726360321045
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            1.1215543150901794,
+            0.9420034885406494,
+            1.5364928245544434
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.534,
+            0.647,
+            0.887,
+            1.0
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_004",
+        "category_id": {
+          "value": 3,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "chair",
+        "description": "chair",
+        "center_local_m": {
+          "value": [
+            0.6073669195175171,
+            -1.2678985595703125,
+            2.1795756816864014
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.6826839447021484,
+            1.0429861545562744,
+            0.6975111961364746
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.555,
+            0.653,
+            0.722,
+            0.989
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_005",
+        "category_id": {
+          "value": 39,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "telephone",
+        "description": "telephone",
+        "center_local_m": {
+          "value": [
+            0.9971314668655396,
+            -0.8071640133857727,
+            2.2659552097320557
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.23305654525756836,
+            0.13499665260314941,
+            0.28099489212036133
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.674,
+            0.652,
+            0.764,
+            0.709
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_006",
+        "category_id": {
+          "value": 6,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "picture frame",
+        "description": "picture frame",
+        "center_local_m": {
+          "value": [
+            1.0915074050426483,
+            0.2735663950443268,
+            2.31649112701416
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.23632675409317017,
+            0.5193138718605042,
+            0.5820169448852539
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.689,
+            0.371,
+            0.79,
+            0.503
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_007",
+        "category_id": {
+          "value": 6,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "picture frame",
+        "description": "picture frame",
+        "center_local_m": {
+          "value": [
+            -2.478008508682251,
+            0.5366600751876831,
+            2.513338804244995
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.6805510520935059,
+            0.6606132984161377,
+            0.29354429244995117
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.0,
+            0.313,
+            0.096,
+            0.474
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      }
+    ],
+    "relations": [],
+    "ready_for_training": false,
+    "observer": "qwen_2d_plus_official_wilddet3d",
+    "scene_gt_used": false,
+    "observation_geometry_verified": false,
+    "camera_geometry": {
+      "levelled": false,
+      "gravity_verified": false,
+      "floor_verified": false
+    }
+  },
+  "first": {
+    "world_reason": "The room is a compact guest room with a sleeping area, a work area, and a closet. The bed is positioned against one wall, the desk against another, and the closet is accessed via a doorway. The room is designed for short-term stays, with functional furniture and minimal decorative elements.",
+    "objects": [
+      {
+        "key": "new_001",
+        "category_id": 7,
+        "description": "wooden wardrobe with sliding doors",
+        "functional_group": "storage",
+        "reason": "Provides clothing and personal item storage, accessed via the doorway.",
+        "size_m": [
+          1.2,
+          2.0,
+          0.6
+        ],
+        "view_side": "rear",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_002",
+        "category_id": 5,
+        "description": "wooden nightstand with marble top",
+        "functional_group": "bedside support",
+        "reason": "Supports the lamp and provides a surface for small items near the bed.",
+        "size_m": [
+          0.5,
+          0.6,
+          0.5
+        ],
+        "view_side": "left",
+        "along_m": -1.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_003",
+        "category_id": 3,
+        "description": "metal-framed chair with cushioned seat",
+        "functional_group": "seating",
+        "reason": "Provides seating for the desk area, supporting work or writing activities.",
+        "size_m": [
+          0.6,
+          0.9,
+          0.5
+        ],
+        "view_side": "right",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_004",
+        "category_id": 6,
+        "description": "framed floral painting",
+        "functional_group": "decoration",
+        "reason": "Adds aesthetic appeal to the wall above the desk, complementing the room's decor.",
+        "size_m": [
+          0.2,
+          0.5,
+          0.4
+        ],
+        "view_side": "right",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_005",
+        "category_id": 28,
+        "description": "table lamp with fabric shade",
+        "functional_group": "lighting",
+        "reason": "Provides ambient lighting for the bed area, enhancing comfort and ambiance.",
+        "size_m": [
+          0.3,
+          0.9,
+          0.3
+        ],
+        "view_side": "left",
+        "along_m": -1.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_006",
+        "category_id": 39,
+        "description": "landline telephone",
+        "functional_group": "communication",
+        "reason": "Provides direct communication for hotel services or room requests.",
+        "size_m": [
+          0.2,
+          0.1,
+          0.2
+        ],
+        "view_side": "right",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "repair": {
+    "world_reason": "The room is a compact guest room with a sleeping area, a work area, and a closet. The bed is positioned against one wall, the desk against another, and the closet is accessed via a doorway. The room is designed for short-term stays, with functional furniture and minimal decorative elements.",
+    "objects": [
+      {
+        "key": "new_001",
+        "category_id": 7,
+        "description": "wooden wardrobe with dark finish and vertical paneling",
+        "functional_group": "storage",
+        "reason": "Provides clothing and personal item storage, accessed via the visible doorway.",
+        "size_m": [
+          0.6,
+          1.8,
+          0.45
+        ],
+        "view_side": "rear",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_002",
+        "category_id": 5,
+        "description": "small round side table with marble top and metal legs",
+        "functional_group": "bedside support",
+        "reason": "Supports lamp and provides a surface for small items near the bed.",
+        "size_m": [
+          0.5,
+          0.6,
+          0.5
+        ],
+        "view_side": "left",
+        "along_m": -1.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_003",
+        "category_id": 3,
+        "description": "metal-framed chair with woven seat",
+        "functional_group": "seating",
+        "reason": "Provides seating for the desk area, supporting work or writing activities.",
+        "size_m": [
+          0.6,
+          0.8,
+          0.5
+        ],
+        "view_side": "right",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_004",
+        "category_id": 6,
+        "description": "framed floral painting with ornate gold frame",
+        "functional_group": "wall decoration",
+        "reason": "Adds aesthetic appeal to the wall space above the desk.",
+        "size_m": [
+          0.15,
+          0.4,
+          0.15
+        ],
+        "view_side": "right",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_005",
+        "category_id": 6,
+        "description": "framed landscape painting with dark wood frame",
+        "functional_group": "wall decoration",
+        "reason": "Adds aesthetic appeal to the wall space above the bed.",
+        "size_m": [
+          0.2,
+          0.5,
+          0.2
+        ],
+        "view_side": "left",
+        "along_m": -1.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      },
+      {
+        "key": "new_006",
+        "category_id": 22,
+        "description": "flat-screen TV mounted on wall",
+        "functional_group": "entertainment",
+        "reason": "Provides entertainment and information for guests.",
+        "size_m": [
+          0.05,
+          0.5,
+          0.7
+        ],
+        "view_side": "right",
+        "along_m": 0.0,
+        "clearance_m": 0.0,
+        "center_y_m": -0.5,
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "generation": {
+    "joint_world_configuration.generation.json": {
+      "generated_tokens": 867,
+      "max_tokens": 8192,
+      "finish_reason": "eos",
+      "ended_with_eos": true,
+      "generation_profile": "functional_surrounding_world_completion_v5_greedy"
+    },
+    "joint_world_configuration_repair.generation.json": {
+      "generated_tokens": 877,
+      "max_tokens": 8192,
+      "finish_reason": "eos",
+      "ended_with_eos": true,
+      "generation_profile": "functional_surrounding_world_completion_v5_greedy"
+    }
+  }
+}

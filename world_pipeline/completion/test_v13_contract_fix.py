@@ -45,6 +45,13 @@ class FixTests(unittest.TestCase):
     setUp=fixtures.LocalWorldTests.setUp
     source=fixtures.LocalWorldTests.source
 
+    def test_prompt_matches_actual_role_composition_and_shows_installation_schema(self):
+        text=fix.furniture_prompt(dict(context=[],observed_support_domains={}),dict(id='z0',functions=[]),'surrounding')
+        self.assertIn('different roles may be combined from different alternatives',text)
+        self.assertNotIn('Different alternatives are mutually exclusive',text)
+        self.assertIn('"attachment":{"kind":"floor","host":null}',text)
+        self.assertNotIn('this means independent placement, not verified support',text)
+
     def prepared(self):
         source,sid=self.source();root=self.base/'run'
         fix.prepare(root,source,worlds=1,draws=4)

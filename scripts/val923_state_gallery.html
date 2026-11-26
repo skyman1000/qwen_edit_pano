@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CauPano · 923 样本对比</title>
+  <style>
+    :root{--paper:#f3f6fa;--surface:#fff;--ink:#17263b;--muted:#53657b;--line:#d9e2ee;--accent:#105f4f;--accent-soft:#e9f5ef;--blue:#076ca7;--orange:#ad560d}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif}
+    a{color:var(--accent);text-underline-offset:.18em}
+    button,input,select{font:inherit;color:inherit}
+    button,select{cursor:pointer}
+    button a{color:inherit}
+    button{border:1px solid var(--line);background:var(--surface);padding:.47rem .76rem;border-radius:8px}
+    button:hover:not(:disabled){border-color:var(--accent)}
+    button:disabled{opacity:.4;cursor:default}
+    button[aria-pressed=true],.case-link[aria-current=true]{background:var(--accent-soft);border-color:#86b8a7;color:var(--accent)}
+    :focus-visible{outline:2px solid #137d67;outline-offset:3px}
+    [hidden]{display:none!important}
+    .shell{max-width:2000px;margin:auto;padding:1.35rem clamp(1rem,2.5vw,2.8rem) 3rem}
+    header{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.3rem}
+    .identity{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.09em}
+    h1{margin:.14rem 0 0;font-size:clamp(1.7rem,3vw,2.9rem);line-height:1.24;letter-spacing:-.035em}
+    h2,h3,p,figure{margin:0}
+    .deck{margin:.28rem 0 0;color:var(--muted)}
+    .mode,.cluster,.pager{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+    .controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.75rem}
+    .search{min-width:245px;flex:1}
+    .filter{display:grid;gap:.2rem;color:var(--muted);font-size:.8rem}
+    .filter input,.filter select{width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:.48rem .64rem;color:var(--ink);font-size:.9rem}
+    .controls .cluster{align-self:end;min-height:2.35rem}
+    .check{display:inline-flex;gap:.35rem;align-items:center;white-space:nowrap}
+    .controls output{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+    .workspace{display:grid;grid-template-columns:minmax(216px,270px) minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}
+    .side{padding:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+    .side h2{font-size:1rem;margin:0 0 .6rem}
+    .case-list{display:grid;gap:.38rem;max-height:67vh;overflow:auto;padding:.17rem}
+    .case-link{display:grid;grid-template-columns:48px minmax(0,1fr);text-align:left;align-items:center;gap:.52rem;width:100%;padding:.28rem;border-color:transparent}
+    .case-link img{width:48px;height:48px;border-radius:5px;object-fit:cover;background:var(--paper)}
+    .case-link strong,.case-link span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .case-link span{color:var(--muted);font-size:.75rem}
+    .pager{margin-top:.8rem;justify-content:space-between}
+    .pager output{color:var(--muted);font-size:.8rem}
+    .case-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin:.12rem 0 .74rem}
+    .case-header h2{font-size:clamp(1rem,2vw,1.42rem)}
+    .small,.meta{color:var(--muted);font-size:.82rem}
+    #scene-id{overflow-wrap:anywhere}
+    #case-note{color:#854804;font-size:.84rem}
+    .pairing{display:grid;grid-template-columns:minmax(150px,.71fr) repeat(2,minmax(0,1.35fr));gap:.7rem}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.68rem;min-width:0}
+    .panel.primary{background:var(--accent-soft);border-color:#87b9a8}
+    .panel figcaption{display:flex;gap:.4rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-weight:650;margin:0 0 .44rem;font-size:.89rem}
+    .panel figcaption small{font-size:.73rem;color:var(--muted);font-weight:400}
+    .panel img,.panel canvas{width:100%;height:auto;aspect-ratio:2;object-fit:contain;display:block;border-radius:4px;background:#edf2f8}
+    .panel.square img,.panel.square canvas{aspect-ratio:1}
+    .panel a{display:block}
+    .panel .zoom{padding:.32rem .55rem;font-size:.78rem}
+    .legend{display:flex;align-items:center;flex-wrap:wrap;gap:.9rem;margin:.75rem 0;color:var(--muted);font-size:.8rem}
+    .swatch{display:inline-block;width:.72rem;height:.72rem;border-radius:50%;margin-right:.26rem;vertical-align:baseline}
+    .obs{background:var(--blue)}
+    .pred{background:var(--orange)}
+    details{margin:.75rem 0}
+    summary{cursor:pointer;color:var(--accent);font-weight:650;margin-bottom:.55rem}
+    .extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+    .source-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.75rem;font-size:.82rem}
+    #overview{margin-top:1rem}
+    .thumbnails{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:.7rem}
+    .overview-card{padding:.45rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);min-width:0}
+    .tile{padding:0;border:0;width:100%;text-align:left}
+    .quick-select{display:flex;align-items:center;gap:.35rem;color:var(--muted);font-size:.8rem;margin-top:.3rem}
+    .tile-media{display:grid;grid-template-columns:1fr 2fr;gap:.25rem}
+    .tile-media img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;background:#edf2f8;border-radius:4px}
+    .tile-media img+img{aspect-ratio:2}
+    .tile-title{display:flex;justify-content:space-between;gap:.35rem;align-items:center;margin-top:.35rem}
+    .tile-title span{font-size:.8rem;color:var(--muted)}
+    #empty{padding:1.2rem;color:var(--muted)}
+    dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-width:min(92vw,1300px);padding:1rem}
+    dialog::backdrop{background:#13233a99}
+    dialog canvas{display:block;margin-top:.7rem;max-width:min(84vw,1190px);max-height:75vh;object-fit:contain}
+    @media(max-width:900px){.workspace{grid-template-columns:175px minmax(0,1fr)}.pairing{grid-template-columns:1fr 1fr}.panel.square img,.panel.square canvas{aspect-ratio:2;object-fit:contain}.case-list{max-height:75vh}}
+    @media(max-width:650px){header{align-items:start;flex-direction:column}.workspace{grid-template-columns:1fr}.case-list{max-height:200px}.pairing{grid-template-columns:1fr}.panel.square img,.panel.square canvas{aspect-ratio:1}.extra{grid-template-columns:1fr}.controls{align-items:stretch}.search{width:100%}}
+  </style>
+  <script src="cases.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="identity">CAUPANO · MATTERPORT3D</div>
+      <h1>全景生成对比</h1>
+      <p class="deck">923 个同视角样本 · 11 栋验证建筑</p>
+    </div>
+    <div class="mode" aria-label="浏览方式">
+      <button type="button" id="comparison-mode" aria-pressed="true">逐例对比</button>
+      <button type="button" id="overview-mode" aria-pressed="false">缩略图总览</button>
+    </div>
+  </header>
+  <div class="controls">
+    <label class="filter search">查找样本
+      <input type="search" id="search" placeholder="样本 ID、建筑 ID 或序号" autocomplete="off">
+    </label>
+    <label class="filter">建筑
+      <select id="building"><option value="">全部建筑</option></select>
+    </label>
+    <div class="cluster">
+      <label class="check"><input type="checkbox" id="favorites-only"> 仅看已选</label>
+      <button type="button" id="export">导出所选 ID</button>
+      <output id="filter-count" aria-live="polite"></output>
+    </div>
+  </div>
+  <p id="empty" hidden>当前筛选没有样本。</p>
+  <div class="workspace" id="comparison">
+    <aside class="side">
+      <h2>样本列表</h2>
+      <nav class="case-list" id="case-list" aria-label="样本列表"></nav>
+      <div class="pager">
+        <button type="button" data-page="-1">上一页</button>
+        <output class="page-number"></output>
+        <button type="button" data-page="1">下一页</button>
+      </div>
+    </aside>
+    <main>
+      <div class="case-header">
+        <div>
+          <h2 id="case-title"></h2>
+          <p id="scene-id" class="small"></p>
+        </div>
+        <div class="cluster">
+          <button id="previous" type="button">上一例</button>
+          <button id="next" type="button">下一例</button>
+          <button id="favorite" type="button" aria-pressed="false">选中此例</button>
+        </div>
+      </div>
+      <div class="pairing">
+        <figure class="panel square"><figcaption>Local 局部输入</figcaption><a data-image="local"><img alt="局部输入原图"></a></figure>
+        <figure class="panel"><figcaption>因果状态 · 360° 投影 <button class="zoom" type="button" data-zoom="erp">放大</button></figcaption><canvas id="erp" width="1460" height="730" role="img" aria-label="生成器输入的物体框在 360 度中的投影">360° 对象框投影</canvas></figure>
+        <figure class="panel primary"><figcaption>预测状态驱动 · 全景生成</figcaption><a data-image="predicted"><img alt="预测状态驱动生成的全景"></a></figure>
+        <figure class="panel square"><figcaption>因果状态 · XZ 俯视图 <button class="zoom" type="button" data-zoom="plan">放大</button></figcaption><canvas id="plan" width="680" height="680" role="img" aria-label="从上方观察实际输入对象的三维框，单位米">状态俯视图</canvas></figure>
+        <figure class="panel"><figcaption>基线 · Qwen 全景微调 <small>无对象状态</small></figcaption><a data-image="baseline"><img alt="无对象状态的 Qwen 全景微调结果"></a></figure>
+        <figure class="panel"><figcaption>GT · 同视角真实全景</figcaption><a data-image="reference"><img alt="同视角的真实全景"></a></figure>
+      </div>
+      <div class="legend">
+        <span><span class="swatch obs"></span>观测框</span>
+        <span><span class="swatch pred"></span>推断框</span>
+        <label class="check"><input id="labels" type="checkbox" checked> 标注主要补全类别</label>
+        <span id="case-counts"></span>
+        <span id="case-note"></span>
+      </div>
+      <details id="other-methods">
+        <summary>展开另外两种生成方法</summary>
+        <div class="extra">
+          <figure class="panel"><figcaption>原生 Qwen 生成 <small>无全景 LoRA、无对象状态</small></figcaption><a data-image="native"><img alt="原生 Qwen 生成结果"></a></figure>
+          <figure class="panel"><figcaption>全景微调 + GT 状态 <small>A10000 · Oracle</small></figcaption><a data-image="gt_state"><img alt="以真值对象状态为条件生成的全景"></a></figure>
+        </div>
+      </details>
+      <div class="source-links">
+        <a id="state-file" target="_blank" rel="noopener">完整状态 JSON</a>
+        <a id="generation-file" target="_blank" rel="noopener">生成条件与参数</a>
+      </div>
+    </main>
+  </div>
+  <section id="overview" hidden aria-label="全量缩略图">
+    <div id="thumbnails" class="thumbnails"></div>
+    <div class="pager">
+      <button type="button" data-page="-1">上一页</button>
+      <output class="page-number"></output>
+      <button type="button" data-page="1">下一页</button>
+    </div>
+  </section>
+</div>
+<dialog id="zoom">
+  <form method="dialog"><button type="submit">关闭放大视图</button></form>
+  <canvas id="zoom-canvas"></canvas>
+</dialog>
+</body>
+</html>

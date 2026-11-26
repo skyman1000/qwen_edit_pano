@@ -1,0 +1,215 @@
+{
+  "functional": {
+    "scene_use": "residential sleeping and work area",
+    "groups": [
+      {
+        "id": "g0",
+        "activity": "resting and personal care",
+        "evidence_refs": [
+          "e0"
+        ],
+        "assumptions": [
+          "unverified part of this functional interpretation"
+        ],
+        "roles": [
+          {
+            "id": "r0",
+            "purpose": "provide a place for sleep and relaxation",
+            "necessity": "essential"
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "activity": "light work or communication",
+        "evidence_refs": [
+          "e0"
+        ],
+        "assumptions": [
+          "unverified part of this functional interpretation"
+        ],
+        "roles": [
+          {
+            "id": "r1",
+            "purpose": "support seated work or reading",
+            "necessity": "ordinary"
+          },
+          {
+            "id": "r2",
+            "purpose": "enable communication or information access",
+            "necessity": "ordinary"
+          }
+        ]
+      }
+    ],
+    "assumptions": [
+      "the presence of a bed, lamp, and side table suggests a sleeping area; the desk, chair, and telephone suggest a work or communication zone; picture frames indicate personal decoration; all objects are within a single functional space; no adjacent rooms or specialized equipment are implied by visual cues"
+    ]
+  },
+  "first": {
+    "objects": [
+      {
+        "key": "n0",
+        "name": "bed",
+        "distinct_reason": "essential for resting and personal care, satisfies role r0",
+        "offers_top": false
+      },
+      {
+        "key": "n1",
+        "name": "lamp",
+        "distinct_reason": "provides illumination for reading or relaxing near bed, supports r0",
+        "offers_top": false
+      },
+      {
+        "key": "n2",
+        "name": "side table",
+        "distinct_reason": "holds items for bedside use, complements r0",
+        "offers_top": false
+      },
+      {
+        "key": "n3",
+        "name": "desk",
+        "distinct_reason": "supports seated work or reading, satisfies r1",
+        "offers_top": false
+      },
+      {
+        "key": "n4",
+        "name": "chair",
+        "distinct_reason": "enables seated work or reading, satisfies r1",
+        "offers_top": false
+      },
+      {
+        "key": "n5",
+        "name": "telephone",
+        "distinct_reason": "enables communication, satisfies r2",
+        "offers_top": false
+      },
+      {
+        "key": "n6",
+        "name": "picture frame",
+        "distinct_reason": "personal decoration, no functional role required",
+        "offers_top": false
+      },
+      {
+        "key": "n7",
+        "name": "picture frame",
+        "distinct_reason": "personal decoration, no functional role required",
+        "offers_top": false
+      }
+    ],
+    "fulfillments": [
+      {
+        "role_id": "r0",
+        "instance_ids": [
+          "n0"
+        ],
+        "unmet_reason": null
+      },
+      {
+        "role_id": "r1",
+        "instance_ids": [
+          "n3",
+          "n4"
+        ],
+        "unmet_reason": null
+      },
+      {
+        "role_id": "r2",
+        "instance_ids": [
+          "n5"
+        ],
+        "unmet_reason": null
+      }
+    ]
+  },
+  "repair": {
+    "objects": [
+      {
+        "key": "n0",
+        "name": "bed",
+        "distinct_reason": "essential for resting and sleep, occupies primary resting zone",
+        "offers_top": false
+      },
+      {
+        "key": "n1",
+        "name": "lamp",
+        "distinct_reason": "provides ambient light for reading or relaxing near bed",
+        "offers_top": false
+      },
+      {
+        "key": "n2",
+        "name": "side table",
+        "distinct_reason": "holds items for bedside use, adjacent to bed",
+        "offers_top": false
+      },
+      {
+        "key": "n3",
+        "name": "desk",
+        "distinct_reason": "primary surface for seated work or communication",
+        "offers_top": false
+      },
+      {
+        "key": "n4",
+        "name": "chair",
+        "distinct_reason": "supports seated posture for work or reading at desk",
+        "offers_top": false
+      },
+      {
+        "key": "n5",
+        "name": "telephone",
+        "distinct_reason": "enables communication, placed for easy access at work zone",
+        "offers_top": false
+      },
+      {
+        "key": "n6",
+        "name": "picture frame",
+        "distinct_reason": "personal decoration, mounted on wall for visual interest",
+        "offers_top": false
+      },
+      {
+        "key": "n7",
+        "name": "picture frame",
+        "distinct_reason": "personal decoration, mounted on wall for visual interest (second instance)",
+        "offers_top": false
+      }
+    ],
+    "fulfillments": [
+      {
+        "role_id": "r0",
+        "instance_ids": [
+          "n0"
+        ],
+        "unmet_reason": null
+      },
+      {
+        "role_id": "r1",
+        "instance_ids": [
+          "n3",
+          "n4"
+        ],
+        "unmet_reason": null
+      },
+      {
+        "role_id": "r2",
+        "instance_ids": [
+          "n5"
+        ],
+        "unmet_reason": null
+      }
+    ]
+  },
+  "generation": {
+    "generated_tokens": 454,
+    "max_tokens": 4096,
+    "finish_reason": "eos",
+    "ended_with_eos": true,
+    "generation_profile": "observation_anchored_deterministic_scm_v1_greedy"
+  },
+  "repair_generation": {
+    "generated_tokens": 457,
+    "max_tokens": 4096,
+    "finish_reason": "eos",
+    "ended_with_eos": true,
+    "generation_profile": "observation_anchored_deterministic_scm_v1_greedy"
+  }
+}

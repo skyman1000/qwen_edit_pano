@@ -119,3 +119,34 @@ separately. Attention probabilities, RGB edit magnitudes and low reconstruction
 loss cannot substitute for generation success. No promise that this interface
 alone resolves ambiguous source labels, occlusion, missing room structure or
 precise placement. Preserve A10000 and binding10000 as comparisons.
+
+## Actual completion and evaluation, 2026-11-06
+
+Native formal10000 has completed on2xH200 in28.20h, peak allocated41.60GiB.
+Last1000 shared generation objective.288015 and region.208327 are slightly
+higher than prior binding (.286461/.207117). Positive/negative binding proxies
+2.15635/.033079 are also weaker than prior1.16106/.018509. No generation benefit
+is established from these online losses. See
+`research/audits/native_world_results_2026-11-06/REPORT.md` and `TRAINING.png`.
+
+Next, user-run natural correct-state comparison, six val images x three models:
+
+```bash
+srun -p debug --nodelist=GPUX --qos=xx --gres=gpu:1 --cpus-per-task=4 --mem=128G --time=04:00:00 \
+  bash qwen_edit_pano/world_pipeline/run_native_world_eval.sh
+```
+
+18 images, all arms use the SAME frozen Panorama scale0.5, prompt, state, seed,
+CFG4 and28steps. Each architecture loads in a separate sequential subprocess to
+prevent mixed hooks; partial resume requires matching GPU/runtime. Output:
+`outputs/object_world_native_dual_v1/evaluation/natural-val6-step10000-v1/quality_views/quality.html`.
+No training, editing, downloads or new captions. GT masks only observe Q/K and
+score/display afterwards, never condition the model. CPU real-checkpoint preflight
+passed; GPU generation remains user-run.
+
+Standalone inference now explicitly supplies the same BF16 scope inside the
+native side attention that training already supplied externally. This prevents
+FP32 delta / BF16 frozen-map dtype mismatch without changing the trained forward,
+parameters or losses. CPU BF16 standalone-vs-outer outputs are bitwise equal;
+runtime/checkpoint gradients and read-only observer tests pass. CPU probability
+statistics are computed in FP32 outside autocast.

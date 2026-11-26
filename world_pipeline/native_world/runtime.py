@@ -62,6 +62,12 @@ class LayoutAttention(nn.Module):
         self.diagnostics = {}
 
     def forward(self, attn, image, objects, mask, boundary, labels=None):
+        # Training already supplies this scope. Standalone pipeline inference
+        # does not: keep FP32 masters but execute the side pass in BF16 there too.
+        with training_autocast(image.device.type):
+            return self._forward(attn, image, objects, mask, boundary, labels)
+
+    def _forward(self, attn, image, objects, mask, boundary, labels=None):
         if not 0 < boundary < image.shape[1] or image.shape[0] != objects.shape[0]:
             raise ValueError('Invalid target/reference boundary or batch')
         # image is the ACTUAL native img_norm1 + timestep-modulated input.

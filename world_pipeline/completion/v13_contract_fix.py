@@ -31,6 +31,15 @@ def sources():
 def furniture_prompt(case, hypothesis, channel):
     text = prior.furniture_prompt(case, hypothesis, channel)
     text = text.replace(
+        'Each alternative describes ONE coherent surrounding world, with its coexisting functional assemblies '
+        'and ordinary belongings. Think about the whole room, not only surfaces next to visible objects. '
+        'Several groups of one function inside an alternative coexist. Different alternatives are mutually exclusive. ',
+        'Each proposal supplies complete functional programs and ordinary belongings by role. '
+        'Think about the whole room, not only surfaces next to visible objects. '
+        'Groups of the SAME role inside one alternative coexist. The executor selects at most one program per role; '
+        'different roles may be combined from different alternatives. Do not rely on cross-role exclusivity. '
+        'Keep any new host and all its descendants within ONE semantic group. ')
+    text = text.replace(
         'attachment is optional. Omit it when support is unknown; this means independent placement, not verified support. ',
         'Predict a plausible installation for each instance. Missing installation is unknown, never implicitly free. ')
     text = text.replace('"placement":"qualitative surrounding placement"}',
@@ -174,7 +183,9 @@ def finalize(raw, case, hypothesis, client, run, board, name, out):
         completed=prior.requests._ask(client,run,name+'_installation',board,field_prompt(raw,case,exc),
             path,field_validator(raw,case,hypothesis),run['stage_token_budgets']['proposal'])
         programs, normalized, audit = parse(completed,case,hypothesis)
-        raw_sha=sha(path.with_suffix('.json')) if path.with_suffix('.json').exists() else None
+        accepted=path.with_name(path.stem+'_repair.json')
+        if not accepted.exists():accepted=path.with_suffix('.json')
+        raw_sha=sha(accepted) if accepted.exists() else None
     write(out/'calls'/(name+'.contract.json'),dict(kind=KIND,normalized_reply=normalized,
         advisory=audit,category_table_sha256=sha(prior.VOCABULARY),
         field_completion_used=used,field_reply_sha256=raw_sha,

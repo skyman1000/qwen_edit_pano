@@ -1,0 +1,107 @@
+{
+  "provenance": "Exact F and V assessments from anchored_scm_v2_case001; geometry is not a quality fixture.",
+  "functional": {
+    "scene_use": "residential sleeping and work area",
+    "groups": [
+      {
+        "id": "g0",
+        "activity": "resting and personal care",
+        "evidence_refs": [
+          "e0"
+        ],
+        "assumptions": [
+          "unverified part of this functional interpretation"
+        ],
+        "roles": [
+          {
+            "id": "r0",
+            "purpose": "provide a place for sleep and relaxation",
+            "necessity": "essential"
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "activity": "light work or communication",
+        "evidence_refs": [
+          "e0"
+        ],
+        "assumptions": [
+          "unverified part of this functional interpretation"
+        ],
+        "roles": [
+          {
+            "id": "r1",
+            "purpose": "support seated work or reading",
+            "necessity": "ordinary"
+          },
+          {
+            "id": "r2",
+            "purpose": "enable communication or information access",
+            "necessity": "ordinary"
+          }
+        ]
+      }
+    ],
+    "assumptions": [
+      "the presence of a bed, lamp, and side table suggests a sleeping area; the desk, chair, and telephone suggest a work or communication zone; picture frames indicate personal decoration; all objects are within a single functional space; no adjacent rooms or specialized equipment are implied by visual cues"
+    ]
+  },
+  "assessments": [
+    {
+      "group_id": "g0",
+      "assessments": {
+        "r0": {
+          "existing_ids": [
+            "obs_000"
+          ],
+          "existing_reason": "The bed (obs_000) directly fulfills the role of providing a place for sleep and relaxation, as required by the essential purpose of FIXED_ROLE r0.",
+          "additional_need": null,
+          "unmet_reason": null
+        }
+      },
+      "inventory_requested": false,
+      "local_inventory": {
+        "group_id": "g0",
+        "objects": []
+      }
+    },
+    {
+      "group_id": "g1",
+      "assessments": {
+        "r1": {
+          "existing_ids": [
+            "obs_003",
+            "obs_004"
+          ],
+          "existing_reason": "desk and chair together form a functional unit supporting seated work or reading, matching the role's purpose and necessity.",
+          "additional_need": null,
+          "unmet_reason": null
+        },
+        "r2": {
+          "existing_ids": [
+            "obs_005"
+          ],
+          "existing_reason": "The telephone (obs_005) directly enables communication or information access, fulfilling the purpose of role r2.",
+          "additional_need": null,
+          "unmet_reason": null
+        }
+      },
+      "inventory_requested": false,
+      "local_inventory": {
+        "group_id": "g1",
+        "objects": []
+      }
+    }
+  ],
+  "observed_ids": [
+    "obs_000",
+    "obs_001",
+    "obs_002",
+    "obs_003",
+    "obs_004",
+    "obs_005",
+    "obs_006",
+    "obs_007"
+  ]
+}

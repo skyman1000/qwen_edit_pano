@@ -1,0 +1,1044 @@
+{
+  "source_run": "qwen_edit_pano/outputs/anchored_scm_v3_case001",
+  "scene": "2azQ1b91cZZ_499d247ee57b40c793ed54b50c8fb408",
+  "values": {
+    "E": {
+      "cues": [
+        {
+          "id": "cue_001",
+          "claim": "A lamp with a white lampshade is placed on a side table next to the bed.",
+          "observed_ids": [
+            "obs_001",
+            "obs_002"
+          ],
+          "bbox_xyxy_norm": [
+            0.255,
+            0.515,
+            0.333,
+            0.742
+          ]
+        },
+        {
+          "id": "cue_002",
+          "claim": "A wooden desk with a black telephone on it is positioned against the wall.",
+          "observed_ids": [
+            "obs_003",
+            "obs_005"
+          ],
+          "bbox_xyxy_norm": [
+            0.534,
+            0.647,
+            0.887,
+            1.0
+          ]
+        },
+        {
+          "id": "cue_003",
+          "claim": "A black metal chair is placed under the desk.",
+          "observed_ids": [
+            "obs_004"
+          ],
+          "bbox_xyxy_norm": [
+            0.555,
+            0.653,
+            0.722,
+            0.989
+          ]
+        },
+        {
+          "id": "cue_004",
+          "claim": "A framed picture with a floral subject hangs on the wall above the desk.",
+          "observed_ids": [
+            "obs_006"
+          ],
+          "bbox_xyxy_norm": [
+            0.689,
+            0.371,
+            0.79,
+            0.503
+          ]
+        },
+        {
+          "id": "cue_005",
+          "claim": "A second framed picture is mounted on the wall above the bed.",
+          "observed_ids": [
+            "obs_007"
+          ],
+          "bbox_xyxy_norm": [
+            0.0,
+            0.313,
+            0.096,
+            0.474
+          ]
+        }
+      ],
+      "limitations": "The image does not show the full extent of the room beyond the visible area; objects like the bed's headboard, the closet door, and the ceiling's architectural details are partially visible but not fully captured. No objects are visible behind the desk or chair, and the floor area beyond the visible furniture is not fully documented.",
+      "epistemic_status": "fallible_visual_claims_not_verified_measurements"
+    },
+    "F": {
+      "scene_use": "A hotel or guest room designed for temporary lodging with a focus on comfort and basic work functionality.",
+      "groups": [
+        {
+          "id": "sleeping_group",
+          "activity": "Resting and sleeping",
+          "evidence_refs": [
+            "cue_001",
+            "cue_002"
+          ],
+          "assumptions": [
+            "The bed is oriented to face the room's main activity area (desk) for convenience.",
+            "The side table is positioned for easy access to the lamp and possibly a glass of water or book."
+          ],
+          "roles": [
+            {
+              "id": "bed",
+              "purpose": "Primary surface for sleeping and resting.",
+              "necessity": "essential"
+            },
+            {
+              "id": "lamp",
+              "purpose": "Provides ambient or task lighting for reading or relaxing in bed.",
+              "necessity": "ordinary"
+            },
+            {
+              "id": "side_table",
+              "purpose": "Supports the lamp and provides a surface for personal items or reading materials.",
+              "necessity": "ordinary"
+            }
+          ],
+          "organization": "The bed is positioned against one wall, with a side table and lamp nearby for reading or ambient lighting. The bed's headboard is partially visible, suggesting a traditional or classic design. The bed is the central element for rest and relaxation.",
+          "observed_anchor_ids": [
+            "obs_000",
+            "obs_001",
+            "obs_002"
+          ]
+        },
+        {
+          "id": "work_group",
+          "activity": "Light work or administrative tasks",
+          "evidence_refs": [
+            "cue_002",
+            "cue_003",
+            "cue_004"
+          ],
+          "assumptions": [
+            "The desk is positioned to allow easy access to the telephone and to face the bed for convenience.",
+            "The chair is designed for ergonomic support during work or reading."
+          ],
+          "roles": [
+            {
+              "id": "desk",
+              "purpose": "Surface for writing, using a computer, or placing personal items.",
+              "necessity": "essential"
+            },
+            {
+              "id": "chair",
+              "purpose": "Provides seating for work or reading at the desk.",
+              "necessity": "essential"
+            },
+            {
+              "id": "telephone",
+              "purpose": "Enables communication with hotel staff or guests.",
+              "necessity": "ordinary"
+            },
+            {
+              "id": "picture_frame",
+              "purpose": "Decorative element to enhance the room's aesthetic.",
+              "necessity": "optional"
+            }
+          ],
+          "organization": "The desk and chair are positioned against a wall, with a telephone for communication and a picture frame for decoration. The desk is functional for writing, using a computer, or making calls. The chair is designed for comfort during extended use.",
+          "observed_anchor_ids": [
+            "obs_003",
+            "obs_004",
+            "obs_005",
+            "obs_006"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The room is designed for temporary lodging, likely in a hotel or guesthouse.",
+        "The visible area is a subset of a larger room, with unseen elements such as a closet and bathroom.",
+        "The architectural style suggests a boutique or historic property, with decorative elements like arched ceilings."
+      ],
+      "unseen_organization": "The room likely extends beyond the visible area to include a full-length closet with hanging space and shelves, a bathroom accessible through the partially visible doorway, and possibly a small storage nook or additional seating area near the bed. The ceiling's arched detail suggests a decorative architectural style, implying the room may be part of a boutique or historic property.",
+      "observed_limitations": "The visible area omits the full extent of the room, including the bed's headboard, the closet's interior, and the ceiling's full architectural details. Objects behind the desk or chair are not visible, and the floor area beyond the furniture is not fully documented."
+    },
+    "V": {
+      "groups": [
+        {
+          "id": "sleeping_group",
+          "fulfillments": [
+            {
+              "role_id": "bed",
+              "instance_ids": [
+                "obs_000"
+              ],
+              "unmet_reason": null
+            },
+            {
+              "role_id": "lamp",
+              "instance_ids": [
+                "obs_001"
+              ],
+              "unmet_reason": null
+            },
+            {
+              "role_id": "side_table",
+              "instance_ids": [
+                "obs_002"
+              ],
+              "unmet_reason": null
+            }
+          ]
+        },
+        {
+          "id": "work_group",
+          "fulfillments": [
+            {
+              "role_id": "desk",
+              "instance_ids": [
+                "obs_003"
+              ],
+              "unmet_reason": null
+            },
+            {
+              "role_id": "chair",
+              "instance_ids": [
+                "obs_004"
+              ],
+              "unmet_reason": null
+            },
+            {
+              "role_id": "telephone",
+              "instance_ids": [
+                "obs_005"
+              ],
+              "unmet_reason": null
+            },
+            {
+              "role_id": "picture_frame",
+              "instance_ids": [
+                "obs_006"
+              ],
+              "unmet_reason": null
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "id": "new_g00_000",
+          "name": "closet",
+          "group_id": "sleeping_group",
+          "offers_top": true,
+          "distinct_reason": "A separate physical instance from the bed and side table, located adjacent to the bed for easy access, and not visible in the current view.",
+          "functional_reason": "Provides storage for clothing and personal items, supporting the guest’s temporary lodging needs.",
+          "category_id": 7,
+          "category_source": "project_dictionary_longest_noun_phrase",
+          "size_m": [
+            1.0,
+            1.8,
+            0.6
+          ]
+        },
+        {
+          "id": "new_g01_000",
+          "name": "bathroom",
+          "group_id": "work_group",
+          "offers_top": false,
+          "distinct_reason": "Located beyond the visible area, inferred from the room’s architectural style and functional needs, not visible in the current view.",
+          "functional_reason": "Enables personal hygiene and comfort during stay, complementing the room’s lodging function.",
+          "category_id": 40,
+          "category_source": "project_dictionary_longest_noun_phrase",
+          "size_m": [
+            1.8,
+            2.1,
+            1.5
+          ]
+        },
+        {
+          "id": "new_g01_001",
+          "name": "picture frame",
+          "group_id": "work_group",
+          "offers_top": true,
+          "distinct_reason": "A separate, unseen picture frame distinct from the observed one, placed on the wall near the desk for balanced visual composition.",
+          "functional_reason": "Adds decorative visual interest to the work area, enhancing the room’s aesthetic appeal.",
+          "category_id": 6,
+          "category_source": "project_dictionary_longest_noun_phrase",
+          "size_m": [
+            0.23632675409317017,
+            0.5193138718605042,
+            0.5820169448852539
+          ]
+        }
+      ]
+    }
+  },
+  "R_initial": {
+    "group_id": "work_group",
+    "seed": {
+      "view_side": "rear",
+      "along_m": 0,
+      "clearance_m": 1,
+      "center_y_m": -0.5,
+      "yaw_deg": 0,
+      "vertical_assumption": "explicit camera-Y hypothesis"
+    },
+    "offsets": [
+      {
+        "id": "new_g01_000",
+        "offset_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      }
+    ],
+    "relations": [
+      {
+        "type": "on_top",
+        "a": "new_g01_000",
+        "b": "obs_003",
+        "reason": "The bathroom is positioned adjacent to the desk area for functional access, with its top surface aligned to support the desk’s spatial context.",
+        "surface_assumption": "The bathroom’s top surface is assumed to be at a comparable camera-Y level to the desk’s top surface for spatial coherence."
+      },
+      {
+        "type": "beside",
+        "a": "obs_003",
+        "b": "obs_004",
+        "axis": "z",
+        "side": "positive",
+        "gap_m": [
+          0.1,
+          0.3
+        ],
+        "cross_offset_m": [
+          0.1,
+          0.3
+        ],
+        "reason": "The desk and chair are positioned side-by-side with a small gap for ergonomic access, and their centers are aligned within a bounded horizontal range."
+      },
+      {
+        "type": "level",
+        "a": "obs_003",
+        "b": "obs_004",
+        "a_point": "top",
+        "b_point": "top",
+        "offset_m": 0,
+        "basis": "Both desk and chair are at the same functional height for ergonomic alignment.",
+        "reason": "The desk and chair are at the same height to ensure ergonomic compatibility during work or reading."
+      },
+      {
+        "type": "offset",
+        "a": "obs_003",
+        "b": "obs_005",
+        "delta_m": [
+          0.1,
+          0,
+          0.1
+        ],
+        "tolerance_m": 0.05,
+        "reason": "The desk and telephone are offset slightly to allow for functional reach while maintaining visual balance."
+      },
+      {
+        "type": "facing",
+        "a": "obs_004",
+        "b": "obs_000",
+        "front_assumption": "local +Z describes this object's useful front",
+        "reason": "The chair is oriented to face the bed for convenient access and visual alignment with the sleeping area."
+      }
+    ]
+  },
+  "R_repair": {
+    "group_id": "work_group",
+    "seed": {
+      "view_side": "rear",
+      "along_m": 2.0,
+      "clearance_m": 1.0,
+      "center_y_m": -0.5,
+      "yaw_deg": 0,
+      "vertical_assumption": "explicit camera-Y hypothesis"
+    },
+    "offsets": [
+      {
+        "id": "obs_003",
+        "offset_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      {
+        "id": "obs_004",
+        "offset_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      {
+        "id": "obs_005",
+        "offset_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      },
+      {
+        "id": "obs_006",
+        "offset_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_deg": 0
+      }
+    ],
+    "relations": [
+      {
+        "type": "on_top",
+        "a": "obs_005",
+        "b": "obs_003",
+        "reason": "telephone placed on desk surface for accessibility",
+        "surface_assumption": "desk top surface is flat and supports telephone"
+      },
+      {
+        "type": "beside",
+        "a": "obs_004",
+        "b": "obs_003",
+        "axis": "z",
+        "side": "positive",
+        "gap_m": [
+          0.1,
+          0.2
+        ],
+        "cross_offset_m": [
+          0.0,
+          0.1
+        ],
+        "reason": "chair positioned beside desk for ergonomic use, minimal gap for access"
+      },
+      {
+        "type": "level",
+        "a": "obs_004",
+        "b": "obs_003",
+        "a_point": "center",
+        "b_point": "center",
+        "offset_m": 0,
+        "basis": "both objects share similar camera-Y level for ergonomic alignment",
+        "reason": "chair and desk center aligned for consistent user posture"
+      },
+      {
+        "type": "facing",
+        "a": "obs_004",
+        "b": "obs_000",
+        "front_assumption": "local +Z describes chair's useful front",
+        "reason": "chair oriented toward bed for convenient access and visual continuity"
+      }
+    ]
+  },
+  "finish_records": {
+    "R_group_1.generation.json": {
+      "generated_tokens": 602,
+      "max_tokens": 6144,
+      "finish_reason": "eos",
+      "ended_with_eos": true,
+      "generation_profile": "observation_anchored_deterministic_scm_scene_completion_v3_greedy"
+    },
+    "R_group_1_repair.generation.json": {
+      "generated_tokens": 556,
+      "max_tokens": 6144,
+      "finish_reason": "eos",
+      "ended_with_eos": true,
+      "generation_profile": "observation_anchored_deterministic_scm_scene_completion_v3_greedy"
+    }
+  },
+  "observed": {
+    "schema_version": "caupano.local_world.v0.1-pilot1",
+    "frame": "local_view_x_right_y_image_up_z_forward_metres",
+    "id": "2azQ1b91cZZ_499d247ee57b40c793ed54b50c8fb408",
+    "split": "validation",
+    "stage": "prediction",
+    "scope": "observed",
+    "vocabulary_sha256": "2425968dff3307478803bc0387ae39c4e7e57a46f02fd2f848340f1d2fc45d38",
+    "objects": [
+      {
+        "track_id": "obs_000",
+        "category_id": {
+          "value": 11,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "bed",
+        "description": "bed",
+        "center_local_m": {
+          "value": [
+            -1.9892523288726807,
+            -1.0894068479537964,
+            2.1879167556762695
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            1.7727370262145996,
+            1.404710054397583,
+            2.499786853790283
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.0,
+            0.542,
+            0.253,
+            1.0
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_001",
+        "category_id": {
+          "value": 28,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "lamp",
+        "description": "lamp",
+        "center_local_m": {
+          "value": [
+            -1.0556316375732422,
+            -0.6043865382671356,
+            2.5783541202545166
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.3792099952697754,
+            0.9225021004676819,
+            0.44228649139404297
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.255,
+            0.515,
+            0.333,
+            0.742
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_002",
+        "category_id": {
+          "value": 5,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "side table",
+        "description": "side table",
+        "center_local_m": {
+          "value": [
+            -0.9824619889259338,
+            -1.5050245523452759,
+            2.5373263359069824
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.6639503240585327,
+            0.8185243606567383,
+            0.7304916381835938
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.236,
+            0.694,
+            0.375,
+            0.926
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_003",
+        "category_id": {
+          "value": 5,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "desk",
+        "description": "desk",
+        "center_local_m": {
+          "value": [
+            0.857458621263504,
+            -1.3753327131271362,
+            2.406726360321045
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            1.1215543150901794,
+            0.9420034885406494,
+            1.5364928245544434
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.534,
+            0.647,
+            0.887,
+            1.0
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_004",
+        "category_id": {
+          "value": 3,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "chair",
+        "description": "chair",
+        "center_local_m": {
+          "value": [
+            0.6073669195175171,
+            -1.2678985595703125,
+            2.1795756816864014
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.6826839447021484,
+            1.0429861545562744,
+            0.6975111961364746
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.555,
+            0.653,
+            0.722,
+            0.989
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_005",
+        "category_id": {
+          "value": 39,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "telephone",
+        "description": "telephone",
+        "center_local_m": {
+          "value": [
+            0.9971314668655396,
+            -0.8071640133857727,
+            2.2659552097320557
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.23305654525756836,
+            0.13499665260314941,
+            0.28099489212036133
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.674,
+            0.652,
+            0.764,
+            0.709
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_006",
+        "category_id": {
+          "value": 6,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "picture frame",
+        "description": "picture frame",
+        "center_local_m": {
+          "value": [
+            1.0915074050426483,
+            0.2735663950443268,
+            2.31649112701416
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.23632675409317017,
+            0.5193138718605042,
+            0.5820169448852539
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.689,
+            0.371,
+            0.79,
+            0.503
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      },
+      {
+        "track_id": "obs_007",
+        "category_id": {
+          "value": 6,
+          "valid": true,
+          "source": "noun_category_bridge",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "raw_category": "picture frame",
+        "description": "picture frame",
+        "center_local_m": {
+          "value": [
+            -2.478008508682251,
+            0.5366600751876831,
+            2.513338804244995
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_aabb",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "size_aabb_local_m": {
+          "value": [
+            0.6805510520935059,
+            0.6606132984161377,
+            0.29354429244995117
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "wilddet3d_native_corner_max_minus_min",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "bbox2d_visible_xyxy_norm": {
+          "value": [
+            0.0,
+            0.313,
+            0.096,
+            0.474
+          ],
+          "valid": true,
+          "source": "model_prediction",
+          "method": "2d_grounding",
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": null
+        },
+        "in_primary_room": {
+          "value": null,
+          "valid": false,
+          "source": "unknown",
+          "method": null,
+          "confidence": null,
+          "confidence_kind": null,
+          "unknown_reason": "room_membership_not_inferred"
+        },
+        "local_evidence": "visible"
+      }
+    ],
+    "relations": [],
+    "ready_for_training": false,
+    "observer": "qwen_2d_plus_official_wilddet3d",
+    "scene_gt_used": false,
+    "observation_geometry_verified": false,
+    "camera_geometry": {
+      "levelled": false,
+      "gravity_verified": false,
+      "floor_verified": false
+    }
+  },
+  "proposal": {
+    "world_reason": "The room is a compact, functionally organized guest room with a clear separation between sleeping and work zones. The unseen elements are inferred from the functional needs of a temporary lodging space: a closet for storage, a bathroom for hygiene, and a secondary decorative or functional picture frame to enhance the aesthetic. These additions are plausible given the room’s boutique-style architecture and the need for practical, non-essential but complementary items.",
+    "groups": [
+      {
+        "group_id": "sleeping_group",
+        "observed_anchor_ids": [
+          "obs_000",
+          "obs_001",
+          "obs_002"
+        ],
+        "completion_reason": "The sleeping group is fully functional with bed, lamp, and side table positioned for rest and reading. No additional instances are needed because the group’s core functions are satisfied and the room’s layout supports a minimal, comfortable setup without requiring more furniture or lighting."
+      },
+      {
+        "group_id": "work_group",
+        "observed_anchor_ids": [
+          "obs_003",
+          "obs_004",
+          "obs_005",
+          "obs_006"
+        ],
+        "completion_reason": "The work group includes desk, chair, telephone, and picture frame, which together support administrative tasks and aesthetic comfort. No additional items are required because the functional roles are already covered, and the existing setup allows for ergonomic use and visual appeal without redundancy."
+      }
+    ],
+    "objects": [
+      {
+        "key": "obj_001",
+        "name": "closet",
+        "group_id": "sleeping_group",
+        "functional_reason": "Provides storage for clothing and personal items, supporting the guest’s temporary lodging needs.",
+        "distinct_reason": "A separate physical instance from the bed and side table, located adjacent to the bed for easy access, and not visible in the current view.",
+        "offers_top": true
+      },
+      {
+        "key": "obj_002",
+        "name": "bathroom",
+        "group_id": "work_group",
+        "functional_reason": "Enables personal hygiene and comfort during stay, complementing the room’s lodging function.",
+        "distinct_reason": "Located beyond the visible area, inferred from the room’s architectural style and functional needs, not visible in the current view.",
+        "offers_top": false
+      },
+      {
+        "key": "obj_003",
+        "name": "picture frame",
+        "group_id": "work_group",
+        "functional_reason": "Adds decorative visual interest to the work area, enhancing the room’s aesthetic appeal.",
+        "distinct_reason": "A separate, unseen picture frame distinct from the observed one, placed on the wall near the desk for balanced visual composition.",
+        "offers_top": true
+      }
+    ]
+  }
+}
