@@ -1,4 +1,4 @@
-"""Compare two state-control checkpoints on ten matched validation viewpoints."""
+"""Compare state-control checkpoints on matched validation viewpoints."""
 import argparse
 import fcntl
 import html
@@ -29,9 +29,11 @@ CASES = (
     ('ornate_vanity', 2, 'oLBMNvg9in8_6d4f99f40eb84748a14f4b88945efd8a'),
     ('period_sitting_room', 2, 'Z6MFQCViBuw_d825fe05575245e7b0b636832a6d707d'),
 )
+CUBE_YAW_CASES = tuple(c for c in CASES if c[0] in ('modern_living', 'kitchen', 'wooden_study', 'modern_bath'))
+CUBE_YAW_RUN = benchmark.OUTPUTS / 'native_gt_region_cube05_yaw05_step1849_v1/train'
 
 
-def prepare(output, checkpoint):
+def prepare(output, checkpoint, selected_cases=CASES):
     originals = {i: d.read(SOURCE / f'shard{i}' / 'PROTOCOL.json') for i in (1, 2)}
     original = originals[2]
     stable = {k: v for k, v in original.items() if k not in ('cases', 'requested_ids')}
@@ -49,7 +51,7 @@ def prepare(output, checkpoint):
 
     baseline = {r['id']: r for r in d.read_rows(benchmark.BENCHMARK / 'manifests/finetuned.jsonl')}
     cases = []
-    for label, shard, sid in CASES:
+    for label, shard, sid in selected_cases:
         source = SOURCE / f'shard{shard}'
         case = next(c for c in originals[shard]['cases'] if c['id'] == sid)
         old = source / 'generation' / sid / (ARM + '.png')
@@ -71,17 +73,44 @@ def prepare(output, checkpoint):
     protocol = dict(stable, version='native_val10_checkpoint_preview_v1', checkpoint=str(checkpoint),
         checkpoint_step=step, control_file=e.native.stat(checkpoint / 'control.safetensors'),
         comparison_step=4400, cases=cases, requested_ids=[c['id'] for c in cases])
+    if config.get('yaw_weight'):
+        protocol['training_loss'] = config['loss']
     daily.fixed_json(output / 'PROTOCOL.json', protocol)
     return protocol
 
 
-def summarize(output, protocol):
+def prior_preview(step, protocol):
+    output = benchmark.OUTPUTS / f'native_val4_step{step:06d}_cube_yaw_preview_v1'
+    previous = d.read(output / 'PROTOCOL.json')
+    complete = d.read(output / 'COMPLETE.json')
+    weight_keys = ('checkpoint', 'checkpoint_step', 'control_file')
+    expected = {k: v for k, v in protocol.items() if k not in weight_keys}
+    if (previous['checkpoint_step'] != step or complete['images'] != len(protocol['cases'])
+            or {k: v for k, v in previous.items() if k not in weight_keys} != expected):
+        raise ValueError('Prior preview must use the same validation cases and inference settings')
+    for case in previous['cases']:
+        image = output / 'generation' / case['id'] / (ARM + '.png')
+        receipt = d.read(image.with_suffix('.json'))
+        diag.verify_record(previous, case, ARM, receipt)
+        if not image.is_file() or receipt['timesteps'] != case['prior_timesteps']:
+            raise ValueError('Prior preview is missing a matched render: ' + case['id'])
+    return output
+
+
+def summarize(output, protocol, compare_root=None, compare_step=None):
     step, old_step = protocol['checkpoint_step'], protocol['comparison_step']
+    steps = [old_step, step]
+    if compare_step is not None:
+        steps.append(compare_step)
+    heading = '、'.join(str(value) for value in steps)
     body = ['<!doctype html><meta charset="utf-8">',
         '<style>body{font:16px system-ui;margin:24px}img{max-width:100%;height:auto}</style>',
-        f'<h1>{old_step} 步与 {step} 步的十图对照</h1>',
-        '<p>两组状态生成共用 Local、v6.17 预测状态、初始噪声、固定指令、28 步和 CFG 4。'
+        f'<h1>{heading} 步的 {len(protocol["cases"])} 视点对照</h1>',
+        '<p>各状态生成共用 Local、v6.17 预测状态、初始噪声、固定指令、28 步和 CFG 4。'
         '仅全景微调图为历史参考。第三排为同方向的 90° 底面。</p>']
+    if 'training_loss' in protocol:
+        body.append(f'<p>{step} 步训练目标 · {html.escape(protocol["training_loss"])}</p>')
+    current_label = f'{step} Cube+Yaw' if 'training_loss' in protocol else str(step)
     rows = []
     for case in protocol['cases']:
         sid, label = case['id'], case['label']
@@ -95,37 +124,62 @@ def summarize(output, protocol):
         sheet = output / (label + '.jpg')
         references = [('Local RGB', case['local']), ('GT panorama', case['GT']), ('Shared predicted layout', layout)]
         renders = [('Panorama LoRA only / historical', case['pano_reference']),
-            (f'{old_step} / predicted state', case['old_image']), (f'{step} / predicted state', current)]
+            (f'{old_step} / predicted state', case['old_image']), (f'{current_label} / predicted state', current)]
+        prior_note = prior_link = ''
+        if compare_root is not None:
+            prior = compare_root / 'generation' / sid / (ARM + '.png')
+            prior_gpu = d.read(prior.with_suffix('.json'))['gpu']
+            references.append(renders[0])
+            renders[0] = ('GT panorama', case['GT'])
+            renders.append((f'{compare_step} Cube+Yaw / predicted state', prior))
+            prior_note = f' · {compare_step}: {html.escape(prior_gpu)}'
+            prior_link = f' · <a href="{daily.relative(prior, output)}">{compare_step} 原图</a>'
         make_sheet(sheet, references, renders)
         body.append(f'<h2>{html.escape(label)}</h2><p>{html.escape(sid)} · {old_step}: NVIDIA H200 · '
-            f'{step}: {html.escape(receipt["gpu"])}</p><img loading="lazy" src="{sheet.name}">'
+            f'{step}: {html.escape(receipt["gpu"])}{prior_note}</p><img loading="lazy" src="{sheet.name}">'
             f'<p><a href="{daily.relative(case["old_image"], output)}">{old_step} 原图</a> · '
-            f'<a href="{daily.relative(current, output)}">{step} 原图</a></p>')
+            f'<a href="{daily.relative(current, output)}">{step} 原图</a>{prior_link}</p>')
         rows.append(dict(id=sid, scene=label, comparison_gpu=receipt['gpu']))
     temporary = output / 'index.tmp.html'
     temporary.write_text(''.join(body), encoding='utf-8')
     temporary.replace(output / 'index.html')
-    d.atomic_json(output / 'COMPLETE.json', dict(images=len(rows), steps=[old_step, step], cases=rows,
+    d.atomic_json(output / 'COMPLETE.json', dict(images=len(rows), steps=steps, cases=rows,
         visualization=str(output / 'index.html')))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--step', type=int, default=6000)
+    parser.add_argument('--cube-yaw', action='store_true', help='Use the Cube+Yaw run on four validation viewpoints')
+    parser.add_argument('--compare-step', type=int, help='Include a completed four-view Cube+Yaw preview')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
+    if args.compare_step is not None and (not args.cube_yaw or args.compare_step == args.step):
+        parser.error('--compare-step requires --cube-yaw and a different checkpoint')
     torch.set_num_threads(4)
-    checkpoint = d.OUTPUT / 'train' / f'checkpoint-step{args.step:06d}'
-    output = benchmark.OUTPUTS / f'native_val10_step004400_vs_{args.step:06d}_v1'
+    if args.cube_yaw:
+        checkpoint = CUBE_YAW_RUN / f'checkpoint-step{args.step:06d}'
+        output = benchmark.OUTPUTS / f'native_val4_step{args.step:06d}_cube_yaw_preview_v1'
+        selected = CUBE_YAW_CASES
+        config = d.read(checkpoint / 'config.json')
+        if (config['cube_weight'], config['yaw_weight'], config['cube_start_step']) != (.5, .5, 1849):
+            raise ValueError('Use the Cube+Yaw checkpoint with both losses enabled at step 1849')
+    else:
+        checkpoint = d.OUTPUT / 'train' / f'checkpoint-step{args.step:06d}'
+        output = benchmark.OUTPUTS / f'native_val10_step004400_vs_{args.step:06d}_v1'
+        selected = CASES
+    if d.read(checkpoint / 'COMPLETE.json')['step'] != args.step:
+        raise ValueError('Checkpoint completion step differs from --step')
     output.mkdir(parents=True, exist_ok=True)
     with (output / 'RUN.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        protocol = prepare(output, checkpoint)
+        protocol = prepare(output, checkpoint, selected)
+        compare_root = prior_preview(args.compare_step, protocol) if args.compare_step is not None else None
         print(dict(step=protocol['checkpoint_step'], images=len(protocol['cases']), pending=len(e.pending(output, protocol)),
             output=str(output)), flush=True)
         if not args.prepare_only:
             e.render(output, protocol)
-            summarize(output, protocol)
+            summarize(output, protocol, compare_root, args.compare_step)
             print(output / 'index.html', flush=True)
 
 

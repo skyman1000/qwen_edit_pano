@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -150,6 +151,36 @@ def rendered_rows(output, protocol):
         for c in protocol['cases'] if c['id'] not in pending]
 
 
+def reuse_entity_caches(output, protocol, source):
+    """Frozen VL features can be reused across control checkpoints."""
+    available = {}
+    for directory in sorted(source.glob('shard*')):
+        previous = d.read(directory / 'PROTOCOL.json')
+        keys = ('base_snapshot', 'prompt', 'source_arm')
+        if any(previous[key] != protocol[key] for key in keys):
+            raise ValueError('Entity cache source uses different frozen conditioning')
+        for case in previous['cases']:
+            sid = case['id']
+            if sid in available:
+                raise ValueError('Duplicate sample in entity cache source: ' + sid)
+            available[sid] = (case, directory / 'inputs' / sid / 'predicted_state_entities.safetensors')
+    reused = 0
+    for case in protocol['cases']:
+        sid = case['id']
+        if sid not in available:
+            continue
+        previous_case, source_file = available[sid]
+        if previous_case != case:
+            raise ValueError('Entity cache source has different inputs: ' + sid)
+        if source_file.is_file():
+            destination = output / 'inputs' / sid / source_file.name
+            if not destination.exists():
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                os.link(source_file, destination)
+            reused += destination.samefile(source_file)
+    print(dict(stage='reuse_prediction_entities', reused=reused, cases=len(protocol['cases'])), flush=True)
+
+
 def publish(output, protocol):
     rows = rendered_rows(output, protocol)
     write_jsonl(output / 'manifest.jsonl', rows)
@@ -196,6 +227,7 @@ def main():
     p.add_argument('--shard', type=int, help='Zero-based prediction shard index')
     p.add_argument('--load-once', action=argparse.BooleanOptionalAction, default=None,
         help='Cache the whole shard first, then use one render process (default for prediction shards)')
+    p.add_argument('--reuse-entities-from', type=Path, help='Previous predicted benchmark directory containing shards')
     p.add_argument('--start', type=int, default=0)
     p.add_argument('--stop', type=int)
     args = p.parse_args()
@@ -207,6 +239,8 @@ def main():
         p.error('--shard must be between 0 and --shards minus one')
     if args.shards == 3 and args.shard is None and args.stage != 'merge':
         p.error('--shards 3 requires --shard or --stage merge')
+    if args.reuse_entities_from and (args.arm != 'predicted' or args.stage not in ('run', 'prepare')):
+        p.error('--reuse-entities-from requires predicted run or prepare')
     torch.set_num_threads(4)
     output = args.output.resolve() / args.arm
     if args.shards == 3:
@@ -230,6 +264,8 @@ def main():
     with (output / 'RUN.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         protocol = prepare(args.arm, output, args.checkpoint.resolve(), args.shard, args.shards)
+        if args.reuse_entities_from:
+            reuse_entity_caches(output, protocol, args.reuse_entities_from)
         if args.stage == 'prepare':
             return
         total = len(protocol['cases'])

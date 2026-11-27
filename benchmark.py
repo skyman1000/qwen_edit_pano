@@ -160,11 +160,11 @@ def evaluate(arm, dry=False, tag='evaluation'):
         else:
             raise ValueError(f'Preserve incomplete report {target}; retry with --eval-tag evaluation_retry1')
     else:
-        subprocess.run([str(EVAL_PY), '-u', '-m', 'evaluation.evaluate',
+        subprocess.run([str(EVAL_PY), '-u', '-m', 'qwen_edit_pano.evolution.global_eval',
             '--generated-manifest', str(OUT/'manifests'/f'{arm}.jsonl'), '--output', str(target),
-            *evaluation_options(), *(['--dry-run'] if dry else [])], cwd=ROOT/'DiT360', check=True)
+            *evaluation_options(), *(['--dry-run'] if dry else [])], cwd=ROOT, check=True)
     if not dry:
-        subprocess.run([str(EVAL_PY), '-u', '-m', 'qwen_edit_pano.benchmark_reference_metrics',
+        subprocess.run([str(EVAL_PY), '-u', '-m', 'qwen_edit_pano.evolution.reference_metrics',
                         '--benchmark', str(OUT), '--arm', arm, '--device', 'cuda:0'], cwd=ROOT, check=True)
 
 
